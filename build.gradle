@@ -13,14 +13,18 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 使用jpa链接数据库
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    // mysql驱动
+    implementation "mysql:mysql-connector-java:8.0.26"
 
     // 添加Swagger 3依赖
     implementation 'org.springdoc:springdoc-openapi-ui:1.8.0'
 
     compileOnly 'org.projectlombok:lombok:1.18.32'
-    annotationProcessor (
+
+    annotationProcessor(
             "org.projectlombok:lombok:1.18.32",
     )
 

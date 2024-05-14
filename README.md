@@ -67,6 +67,9 @@
       .这样每一次修改时值就不会改变.字段也必须是日期类型的
     * 在字段上使用 @LastModifiedDate 就可以给字段默认的设置上修改时间. 字段也必须是日期类型的.只要每一次update操作.这个字段对应的值就会实时刷新修改时间
 
+5. 添加swagger之后.就能通过swagger查看api和请求api. 地址是
+ http://localhost:8080/swagger-ui/index.html
+
 #### 配置文件说明
 
 1. 项目启动时默认会使用 application-default.yml 的配置文件
