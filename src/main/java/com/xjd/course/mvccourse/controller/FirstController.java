@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class FirstController {
 
     @GetMapping("/hello-world")
-    public String helloWorld(String name) {
-        return "hello world :" + name;
+    public String helloWorld() {
+        return "hello world !";
     }
 }
