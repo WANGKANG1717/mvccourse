@@ -3,8 +3,13 @@
 #### 介绍
 学生教学课程工程.基本的mvc分层和jpa例子.
 
+#### intellij的基本设置
+1. 设置版本控制
+   * 点击 File ==>Settings ==>Version Control ==>Commit
+   * 将Commit中的【Use non-modal commit interface】前的对勾去掉，则可以在Git模块中显示Local Changes。
 
-
+2.设置sdk
+   * file ==> Project structure ==> Project ==> SDK
 
 #### 教程
 
@@ -36,6 +41,7 @@
 
 #### git同步代码
 
+
 1. 如果代码文件是红色,表示还没有添加到add.  选择文件,右键  git add. 让文件变成绿色/蓝色为止.
 2. 在git localChange上看到待提交的文件. 选中之后,右键选择 commit file . 
    * 填写清晰的commit message,记录每一次变更的过程. 
@@ -45,6 +51,7 @@
    * fix  表示修问题等等
    * 小步提交 不要一攒一大堆
 3. 提交代码钱请使用 git pull -r   拉取最新的代码.  -r是 -rebase的意思.  rebase代码会有最清晰的提交和合并链. 不允许直接merge
+   * Current branch master is up to date. 表示代码已经是最新.可以提交
 4. 如果有冲突的话,可以在IntelliJ ideal下面的git 栏,local changelist进行resolve处理
 5. 处理结束之后. 执行 git  rebase --continue 直到出现success 为止
 6. 使用 git push 把代码推到远程
