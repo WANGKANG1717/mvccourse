@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ArticleResponse {
+public class ArticleDetailResponse {
 
     @Schema(name = "id")
     private Long id;
