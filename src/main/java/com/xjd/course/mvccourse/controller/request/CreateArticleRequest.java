@@ -9,10 +9,5 @@ import javax.validation.constraints.NotBlank;
 @Getter
 @Setter
 public class CreateArticleRequest {
-    @Schema(description = "标题")
-    @NotBlank
-    private String title;
 
-    @Schema(description = "内容")
-    private String content;
 }

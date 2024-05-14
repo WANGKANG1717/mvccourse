@@ -11,19 +11,4 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 public class ArticleDetailResponse {
-
-    @Schema(name = "id")
-    private Long id;
-
-    @Schema(description = "标题")
-    private String title;
-
-    @Schema(description = "内容")
-    private String content;
-
-    @Schema(description = "创建")
-    private LocalDateTime createdTime;
-
-    @Schema(description = "修改时间")
-    private LocalDateTime updatedTime;
 }
