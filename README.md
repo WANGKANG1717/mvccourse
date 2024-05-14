@@ -4,12 +4,22 @@
 学生教学课程工程.基本的mvc分层和jpa例子.
 
 #### intellij的基本设置
+
 1. 设置版本控制
    * 点击 File ==>Settings ==>Version Control ==>Commit
    * 将Commit中的【Use non-modal commit interface】前的对勾去掉，则可以在Git模块中显示Local Changes。
+2. 设置sdk
+   * file ==> Project structure ==> Project setting ==> Project ==> SDK
+3. 查看springboot的Modules结构设置
+   * file ==> Project structure ==> Project setting ==> Moddules 
+   * 点击工程的modules [mvccource] 然后再右侧展开 src ->  main 
+   * 点点看 java    文件夹是不是会让 source 标签亮起. 没有的话点一下source
+   * 点点看 resource文件夹是不是会让 resource 标签亮起. 没有的话点一下resource
+   
+4. 设置gradle 
+   * setting-> 搜索gradle  -> build tools下. 把gradle user home改成不要是c盘. 这个路径会下载很多jar包
+   * 也可以通过设置 GRADLE_USER_HOME 这个环境变量.把路径改成要存储下载jar包的路径.
 
-2.设置sdk
-   * file ==> Project structure ==> Project ==> SDK
 
 #### 教程
 
