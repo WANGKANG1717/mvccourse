@@ -29,9 +29,22 @@
     * 在字段上使用 @CreatedDate 就可以给字段默认的设置上创建时间. 但是别忘了给创建时间设置 @Column(updatable = false) .这样每一次修改时值就不会改变.字段也必须是日期类型的
     * 在字段上使用 @LastModifiedDate 就可以给字段默认的设置上修改时间. 字段也必须是日期类型的.只要每一次update操作.这个字段对应的值就会实时刷新修改时间
 
-#### 使用说明
+#### 配置文件说明
 
 1.  项目启动时默认会使用 application-default.yml 的配置文件
 2.  如果指定 profile就会使用对应的配置文件启动工程. 比如设置为dev 那就会用dev的配置文件
 
+#### git同步代码
 
+1. 如果代码文件是红色,表示还没有添加到add.  选择文件,右键  git add. 让文件变成绿色/蓝色为止.
+2. 在git localChange上看到待提交的文件. 选中之后,右键选择 commit file . 
+   * 填写清晰的commit message,记录每一次变更的过程. 
+   * 如:  [yangxun] feat: 编写readme
+   * feat 表示需求
+   * test 表示测试
+   * fix  表示修问题等等
+   * 小步提交 不要一攒一大堆
+3. 提交代码钱请使用 git pull -r   拉取最新的代码.  -r是 -rebase的意思.  rebase代码会有最清晰的提交和合并链. 不允许直接merge
+4. 如果有冲突的话,可以在IntelliJ ideal下面的git 栏,local changelist进行resolve处理
+5. 处理结束之后. 执行 git  rebase --continue 直到出现success 为止
+6. 使用 git push 把代码推到远程
