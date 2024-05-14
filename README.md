@@ -3,6 +3,13 @@
 #### 介绍
 学生教学课程工程.基本的mvc分层和jpa例子.
 
+#### 先创建一个个人分支用来提交代码.
+1. 在intellij 的最右下角能看见master字样.这是当前分支.
+2. 点击master 
+3. 选择 local -> master
+4. 再点击之后 选择 new branch from master .起一个自己的名字,就会得到自己的分支.
+5. git push 会提示你输入用户名密码之类的操作.
+
 #### intellij的基本设置
 
 1. 设置版本控制
