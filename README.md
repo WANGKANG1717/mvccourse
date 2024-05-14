@@ -10,7 +10,7 @@
 4. 再点击之后 选择 new branch from master .起一个自己的名字,就会得到自己的分支.
 5. git push 会提示你输入用户名密码之类的操作.
 6. 如果是第一次创建分支还会提示你  你这个分支只在本地. 需要设置remote as upstream, 按他的提示 执行 git push --set-upstream origin 你的分支名 就可以把你自己的分支推到远程了
-
+7. 然后就可以通过右下角的分支管理在各个分支来回切换
 
 #### intellij的基本设置
 
