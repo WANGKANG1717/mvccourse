@@ -1,10 +1,10 @@
 # mvc-course
 
-#### 介绍
+#### 一.介绍
 
 学生教学课程工程.基本的mvc分层和jpa例子.
 
-#### 先创建一个个人分支用来提交代码.
+#### 二.先创建一个个人分支用来提交代码.
 
 1. 在intellij 的最右下角能看见master字样.这是当前分支.
 2. 点击master
@@ -15,7 +15,7 @@
    --set-upstream origin 你的分支名 就可以把你自己的分支推到远程了
 7. 然后就可以通过右下角的分支管理在各个分支来回切换
 
-#### intellij的基本设置
+#### 三.intellij的基本设置
 
 1. 设置版本控制
     * 点击 File ==>Settings ==>Version Control ==>Commit
@@ -32,7 +32,7 @@
     * setting-> 搜索gradle -> build tools下. 把gradle user home改成不要是c盘. 这个路径会下载很多jar包
     * 也可以通过设置 GRADLE_USER_HOME 这个环境变量.把路径改成要存储下载jar包的路径.
 
-#### 教程
+#### 四.开发教程
 
 1. controller用来放置控制器[controller](src%2Fmain%2Fjava%2Fcom%2Fxjd%2Fcourse%2Fmvccourse%2Fcontroller)
     * @RestController注解用来注册一个控制器.并且表面这个控制器是restful的接口
@@ -51,31 +51,28 @@
     * 注册之后此服务就会被spring的factory管理.就可以通过注入给controlle提供服务
     * 使用@Resource注解,定义在内部变量上,可以注入一个repository
       </br></br>
+
+3. model层用来放置数据模型 [model](src%2Fmain%2Fjava%2Fcom%2Fxjd%2Fcourse%2Fmvccourse%2Fmodel)
+   * @Entity声明一个模型
+   * @Table(name = "表名") 注解会关联到表名
+   * 在id字段上 使用注解 就会指定主键类型为自增.当然需要数据字段也要对应为自增主键才行
+      * @Id
+      * @GeneratedValue(strategy = GenerationType.IDENTITY)
+   * 在字段上使用 @Column(name = "字段名") 就会把模型里的字段对应到表字段. 如果你的字段名和数据库名一致.
+     比如表里叫user_name. 模型字段叫 userName那就可以不写注解
+   * 在字段上使用 @CreatedDate 就可以给字段默认的设置上创建时间. 但是别忘了给创建时间设置 @Column(updatable = false)
+     .这样每一次修改时值就不会改变.字段也必须是日期类型的
+   * 在字段上使用 @LastModifiedDate 就可以给字段默认的设置上修改时间. 字段也必须是日期类型的.只要每一次update操作.这个字段对应的值就会实时刷新修改时间
+
 4. repository层用来放置对数据库的操作 [repository](src%2Fmain%2Fjava%2Fcom%2Fxjd%2Fcourse%2Fmvccourse%2Frepository)
     * @Repository 注解用来注册一个jpa的数据库操作接口.
     * 基本的实现是 public interface XXXRepository extends JpaRepository<你的模型class, 模型里的主键类型>
       </br></br>
-4. model层用来放置数据模型 [model](src%2Fmain%2Fjava%2Fcom%2Fxjd%2Fcourse%2Fmvccourse%2Fmodel)
-    * @Entity声明一个模型
-    * @Table(name = "表名") 注解会关联到表名
-    * 在id字段上 使用注解 就会指定主键类型为自增.当然需要数据字段也要对应为自增主键才行
-        * @Id
-        * @GeneratedValue(strategy = GenerationType.IDENTITY)
-    * 在字段上使用 @Column(name = "字段名") 就会把模型里的字段对应到表字段. 如果你的字段名和数据库名一致.
-      比如表里叫user_name. 模型字段叫 userName那就可以不写注解
-    * 在字段上使用 @CreatedDate 就可以给字段默认的设置上创建时间. 但是别忘了给创建时间设置 @Column(updatable = false)
-      .这样每一次修改时值就不会改变.字段也必须是日期类型的
-    * 在字段上使用 @LastModifiedDate 就可以给字段默认的设置上修改时间. 字段也必须是日期类型的.只要每一次update操作.这个字段对应的值就会实时刷新修改时间
 
 5. 添加swagger之后.就能通过swagger查看api和请求api. 地址是
  http://localhost:8080/swagger-ui/index.html
 
-#### 配置文件说明
-
-1. 项目启动时默认会使用 application-default.yml 的配置文件
-2. 如果指定 profile就会使用对应的配置文件启动工程. 比如设置为dev 那就会用dev的配置文件
-
-#### git同步代码
+#### 五.git提交代码
 
 1. 如果代码文件是红色,表示还没有添加到add. 选择文件,右键 git add. 让文件变成绿色/蓝色为止.
 2. 在git localChange上看到待提交的文件. 选中之后,右键选择 commit file .
