@@ -15,6 +15,21 @@
    --set-upstream origin 你的分支名 就可以把你自己的分支推到远程了
 7. 然后就可以通过右下角的分支管理在各个分支来回切换
 
+
+#### 数据库创建
+创建一个schema mvc_course
+然后执行建表语句
+create table t_article
+(
+id           bigint auto_increment
+primary key,
+title        varchar(200) null,
+content      text         null,
+created_time timestamp    null,
+updated_time timestamp    null
+);
+
+
 #### 三.intellij的基本设置
 
 1. 设置版本控制
