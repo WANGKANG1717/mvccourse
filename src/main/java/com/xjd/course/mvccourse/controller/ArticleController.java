@@ -18,7 +18,7 @@ public class ArticleController {
     private ArticleService articleService;
 
 
-    @PutMapping("/v1/articles")
+    @PostMapping("/v1/articles")
     public void getArticle(@RequestBody @Valid CreateArticleRequest request) {
         Article article = Article.builder()
                 .title(request.getTitle())
