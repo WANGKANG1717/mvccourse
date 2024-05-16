@@ -1,7 +1,9 @@
+//这是gradle的配置文件. 他用来帮助我们设置项目依赖了那些其他工具和工程
 plugins {
     id 'org.springframework.boot' version '2.6.13'
     id 'io.spring.dependency-management' version '1.0.15.RELEASE'
     id 'java'
+    id 'checkstyle'
 }
 
 group = 'com.xjd.course'
@@ -13,6 +15,10 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
+}
+
+checkstyle {
+    configFile = file('config/checkstyle.xml')
 }
 
 tasks.named('test') {
