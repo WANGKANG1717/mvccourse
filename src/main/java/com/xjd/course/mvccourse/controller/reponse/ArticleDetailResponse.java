@@ -3,6 +3,8 @@ package com.xjd.course.mvccourse.controller.reponse;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
+import java.time.LocalDateTime;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -21,9 +23,9 @@ public class ArticleDetailResponse {
     private String content;
 
     @Schema(description = "创建时间")
-    private String createdTime;
+    private LocalDateTime createdTime;
 
     @Schema(description = "更新时间")
-    private String updatedTime;
+    private LocalDateTime updatedTime;
 
 }

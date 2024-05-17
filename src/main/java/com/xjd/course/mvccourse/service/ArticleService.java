@@ -17,4 +17,15 @@ public class ArticleService {
         List<Article> articles= articleRepository.findAll();
         return articles;
     }
+
+//    新增文章的方法，无id参数，有tilte和content参数，还需自动设置createdTime
+//    其根据主键id自增来新增文
+    public Article addArticle(String title, String content) {
+        Article article = Article.builder()
+                .title(title)
+                .content(content)
+                .build();
+        articleRepository.save(article);
+        return article;
+    }
 }
