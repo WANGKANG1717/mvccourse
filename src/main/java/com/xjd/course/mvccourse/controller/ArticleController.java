@@ -65,6 +65,17 @@ public class ArticleController {
         articleService.deleteArticle(articleRequest.getId());
     }
 
+    /*
+    * 接口: v1/updateArticle
+    * 方法: PUT
+    * 描述: 更新指定id的文章的标题和内容
+    * 参数: id, title, content
+    * */
+    @PutMapping("v1/updateArticle")
+    public void updateArticle(@RequestBody CreateArticleRequest articleRequest) {
+        articleService.updateArticle(articleRequest.getId(), articleRequest.getTitle(), articleRequest.getContent());
+    }
+
 
 
 

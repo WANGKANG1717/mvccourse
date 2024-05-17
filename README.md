@@ -21,7 +21,27 @@
 运行结果如下图所示:
 ![My Image](img/addArticle.png)
 
+3.额外实现了通过DELETE方法删除一篇文章
+```json
+{
+    "id": 7
+}
+```
 
+运行结果如下图所示:
+![My Image](img/deleteArticle.png)
+
+4. 额外实现了通过PUT方法修改一篇文章
+```json
+{
+    "id": 6,
+    "title": "修改后的文章标题",
+    "content": "修改后的文章内容"
+}
+```
+
+运行结果如下图所示:
+![My Image](img/updateArticle.png)
 
 
 

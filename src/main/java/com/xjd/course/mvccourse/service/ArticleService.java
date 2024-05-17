@@ -34,4 +34,13 @@ public class ArticleService {
         articleRepository.deleteById(id);
     }
 
+//    更新指定id的文章
+    public Article updateArticle(Long id, String title, String content) {
+        Article article = articleRepository.findById(id).get();
+        article.setTitle(title);
+        article.setContent(content);
+        articleRepository.save(article);
+        return article;
+    }
+
 }
