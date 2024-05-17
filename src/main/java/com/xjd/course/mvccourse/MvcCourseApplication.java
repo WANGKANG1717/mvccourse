@@ -11,6 +11,7 @@ public class MvcCourseApplication {
     }
 
     public static void main(String[] args) {
+//        Springboot程序入口
         SpringApplication.run(MvcCourseApplication.class, args);
     }
 
