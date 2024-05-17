@@ -1,5 +1,28 @@
 package com.xjd.course.mvccourse.controller.reponse;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.*;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Schema(description = "查询文章详情返回参数")
 public class ArticleDetailResponse {
+    @Schema(description = "文章id")
+    private Long id;
+
+    @Schema(description = "文章标题")
+    private String title;
+
+    @Schema(description = "文章正文内容")
+    private String content;
+
+    @Schema(description = "创建时间")
+    private String createTime;
+
+    @Schema(description = "更新时间")
+    private String updateTime;
+
 }
