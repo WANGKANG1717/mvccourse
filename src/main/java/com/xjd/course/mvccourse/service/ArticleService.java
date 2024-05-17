@@ -13,7 +13,7 @@ public class ArticleService {
     @Resource
     private ArticleRepository articleRepository;
 
-    List<Article> findArticles() {
+    public List<Article> findArticles() {
         List<Article> articles= articleRepository.findAll();
         return articles;
     }
