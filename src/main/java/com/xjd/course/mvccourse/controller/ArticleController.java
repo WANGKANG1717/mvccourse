@@ -1,10 +1,12 @@
 package com.xjd.course.mvccourse.controller;
 
 import com.xjd.course.mvccourse.controller.reponse.ArticleDetailResponse;
+import com.xjd.course.mvccourse.controller.request.CreateArticleRequest;
 import com.xjd.course.mvccourse.model.Article;
 import com.xjd.course.mvccourse.service.ArticleService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
@@ -37,6 +39,8 @@ public class ArticleController {
         return responseList;
     }
 
-//    @PostMapping("v1/articles")
-
+    @PostMapping("/v1/create")
+    public Article addArticle(@RequestBody CreateArticleRequest articleRequest) {
+        return articleService.createArticle(articleRequest.getTitle(), articleRequest.getContent());
+    }
 }
