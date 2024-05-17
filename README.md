@@ -94,7 +94,7 @@ updated_time timestamp    null
     * 填写清晰的commit message,记录每一次变更的过程.
     * 如:  [yangxun] feat: 编写readme
     * feat 表示需求
-    * test 表示测试
+    * test 表示测试11
     * fix 表示修问题等等
     * 小步提交 不要一攒一大堆
 3. 提交代码钱请使用 git pull -r 拉取最新的代码. -r是 -rebase的意思. rebase代码会有最清晰的提交和合并链. 不允许直接merge
