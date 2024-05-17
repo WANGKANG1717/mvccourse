@@ -5,11 +5,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
-@RestController
-public class FirstController {
-
-    @GetMapping("/hello-world")
-    public Map<String, Object> helloWorld() {
-        return Map.of("message", "hello world !");
-    }
-}
+//@RestController
+//public class FirstController {
+//
+////    @GetMapping("/hello-world")
+////    public Map<String, Object> helloWorld() {
+////        return Map.of("message", "hello world !");
+//    }
+//}
