@@ -6,7 +6,10 @@ import com.xjd.course.mvccourse.model.T_article;
 import com.xjd.course.mvccourse.service.ArticleService;
 import com.xjd.course.mvccourse.service.TestService;
 import com.xjd.course.mvccourse.service.TestServiceImpl;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.models.annotations.OpenAPI30;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -37,22 +40,21 @@ public class FirstController {
     }
 
 
-    @Schema(description = "新建一个稿件")
+    @Operation(tags = "新建一个稿件")
     @PostMapping("/createArticle")
     public Result createArticle(@RequestBody CreateArticleRequest createArticleRequest){
         articleService.createArticle(createArticleRequest);
         return Result.success("成功");
     }
 
-    @Schema(description = "获取全部稿件详情")
+    @Operation(tags = "获取全部稿件详情")
     @GetMapping("/getAllArticle")
     public Result getAllArticle(){
         List<T_article> list = articleService.getAllArticle();
         return Result.success("成功",list);
     }
 
-
-    @Schema(description = "获取单个稿件详情")
+    @Operation(tags = "获取单个稿件详情")
     @GetMapping("/getArticleById")
     public Result getArticleById(@Schema(description = "稿件的主键") @RequestParam("id") String id){
         Optional<T_article> tArticle = articleService.getArticleById(id);
