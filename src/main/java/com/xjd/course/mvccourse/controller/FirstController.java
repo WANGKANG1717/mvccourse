@@ -1,11 +1,11 @@
 package com.xjd.course.mvccourse.controller;
 
 import com.xjd.course.mvccourse.common.Result;
+import com.xjd.course.mvccourse.controller.request.CreateArticleRequest;
+import com.xjd.course.mvccourse.service.ArticleService;
 import com.xjd.course.mvccourse.service.TestService;
 import com.xjd.course.mvccourse.service.TestServiceImpl;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -23,10 +23,19 @@ public class FirstController {
     @Resource
     private TestService testService;
 
+    @Resource
+    private ArticleService articleService;
+
 
     @GetMapping("/test")
     public Result testJpa(){
         List<String> result = testService.getTestData();
         return Result.success("成功",result);
+    }
+
+    @PostMapping("/createArticle")
+    public Result createArticle(@RequestBody CreateArticleRequest createArticleRequest){
+        articleService.createArticle(createArticleRequest);
+        return Result.success("成功");
     }
 }
