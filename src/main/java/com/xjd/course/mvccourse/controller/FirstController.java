@@ -10,6 +10,7 @@ public class FirstController {
 
     @GetMapping("/hello-world")
     public Map<String, Object> helloWorld() {
-        return Map.of("message", "hello world !");
+
+        return Map.of("message", "fuck world !");
     }
 }
