@@ -7,6 +7,7 @@ import org.springframework.data.annotation.LastModifiedDate;
 import javax.persistence.*;
 import java.sql.Date;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Entity
 @Data
@@ -25,11 +26,11 @@ public class T_article {
 
     @CreatedDate
     @Column(name = "created_time")
-    private Long created_time;
+    private LocalDateTime created_time;
 
     @LastModifiedDate
     @Column(name = "updated_time")
-    private Timestamp updated_time;
+    private LocalDateTime updated_time;
 
     public T_article() {
         super();
