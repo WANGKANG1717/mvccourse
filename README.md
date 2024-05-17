@@ -1,5 +1,27 @@
 # mvc-course
 
+#### 作业完成情况：
+
+##### 1. 通过GET方法获取文章信息
+
+> 信息包括`id`, `title`, `content`, `created_time`, `updated_time`
+
+![image-20240517215651757](C:\Users\Shuai\Desktop\agileWeb\web_cource\mvccourse\img\image-20240517215651757.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+----
+
 #### 一.介绍
 
 学生教学课程工程.基本的mvc分层和jpa例子.

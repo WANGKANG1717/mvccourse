@@ -29,6 +29,8 @@ public class ArticleController {
                             .id(article.getId())
                             .title(article.getTitle())
                             .content(article.getContent())
+                            .createdTime(article.getCreatedTime())
+                            .updatedTime(article.getUpdatedTime())
                             .build();
                 }).collect(Collectors.toList()
                 );
