@@ -3,6 +3,7 @@ package com.xjd.course.mvccourse.model;
 import lombok.Data;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import javax.persistence.*;
 import java.sql.Date;
@@ -12,6 +13,7 @@ import java.time.LocalDateTime;
 @Entity
 @Data
 @Table(name = "t_article")
+@EntityListeners(AuditingEntityListener.class)
 public class T_article {
 
     @Id
