@@ -2,17 +2,19 @@
 
 #### 作业完成情况：
 
-##### 1. 通过GET方法获取文章信息
+##### 1. 通过GET方法获取稿件信息
 
 > 信息包括`id`, `title`, `content`, `created_time`, `updated_time`
 
-![image-20240517215651757](C:\Users\Shuai\Desktop\agileWeb\web_cource\mvccourse\img\image-20240517215651757.png)
+![image-20240517215651757](.\img\image-20240517215651757.png)
 
+##### 2. 通过POST方法创建稿件
 
+![image-20240517225027514](.\img\image-20240517225027514.png)
 
+本地数据库：
 
-
-
+![image-20240517225115088](.\img\image-20240517225115088.png)
 
 
 
