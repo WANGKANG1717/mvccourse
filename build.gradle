@@ -15,6 +15,18 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
+    // 使用jpa链接数据库
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // mysql驱动
+    implementation "mysql:mysql-connector-java:8.0.26"
+
+    // https://mvnrepository.com/artifact/org.springdoc/springdoc-openapi-ui
+    implementation 'org.springdoc:springdoc-openapi-ui:1.8.0'
+
+    compileOnly 'org.projectlombok:lombok:1.18.32'
+    annotationProcessor(
+            "org.projectlombok:lombok:1.18.32",
+    )
 }
 
 checkstyle {
