@@ -32,9 +32,9 @@ public class Article {
 
     @CreatedDate
     @Column(updatable = false)  //需要加这个注解因为只有在创建的时候才会更新这个字段
-    LocalDateTime createTime;
+    LocalDateTime createdTime;
 
     @LastModifiedDate
-    LocalDateTime updateTime;
+    LocalDateTime updatedTime;
 
 }

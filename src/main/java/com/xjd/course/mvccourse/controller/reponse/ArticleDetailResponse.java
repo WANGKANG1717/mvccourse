@@ -10,6 +10,7 @@ import lombok.*;
 @Builder
 @Schema(description = "查询文章详情返回参数")
 public class ArticleDetailResponse {
+
     @Schema(description = "文章id")
     private Long id;
 
@@ -20,9 +21,9 @@ public class ArticleDetailResponse {
     private String content;
 
     @Schema(description = "创建时间")
-    private String createTime;
+    private String createdTime;
 
     @Schema(description = "更新时间")
-    private String updateTime;
+    private String updatedTime;
 
 }
