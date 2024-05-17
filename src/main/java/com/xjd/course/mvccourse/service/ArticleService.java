@@ -28,4 +28,10 @@ public class ArticleService {
         articleRepository.save(article);
         return article;
     }
+
+//    根据id删除文章
+    public void deleteArticle(Long id) {
+        articleRepository.deleteById(id);
+    }
+
 }

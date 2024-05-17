@@ -4,10 +4,7 @@ import com.xjd.course.mvccourse.controller.reponse.ArticleDetailResponse;
 import com.xjd.course.mvccourse.controller.request.CreateArticleRequest;
 import com.xjd.course.mvccourse.model.Article;
 import com.xjd.course.mvccourse.service.ArticleService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 
 import javax.annotation.Resource;
@@ -56,6 +53,20 @@ public class ArticleController {
     public Article addArticle(@RequestBody CreateArticleRequest articleRequest) {
         return articleService.addArticle(articleRequest.getTitle(), articleRequest.getContent());
     }
+
+    /*
+    * 接口: v1/deleteArticle
+    * 方法: DELETE
+    * 描述: 删除文章
+    * 参数: id
+    * */
+    @DeleteMapping("v1/deleteArticle")
+    public void deleteArticle(@RequestBody CreateArticleRequest articleRequest) {
+        articleService.deleteArticle(articleRequest.getId());
+    }
+
+
+
 
 
 }

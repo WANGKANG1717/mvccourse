@@ -11,11 +11,13 @@ import lombok.*;
 @Builder
 @Schema(description = "创建新的文章")
 public class CreateArticleRequest {
+    @Schema(description = "输入的文章id")
+    private Long id;
 
-    @Schema(description = "新建的文章标题")
+    @Schema(description = "输入的文章标题")
     private String title;
 
-    @Schema(description = "新建的文章正文内容")
+    @Schema(description = "输入的文章正文内容")
     private String content;
 
 
