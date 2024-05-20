@@ -1,52 +1,66 @@
 package com.xjd.course.mvccourse.controller;
 
+
 import com.xjd.course.mvccourse.controller.reponse.ArticleDetailResponse;
+import com.xjd.course.mvccourse.controller.reponse.ReturnType;
 import com.xjd.course.mvccourse.controller.request.CreateArticleRequest;
 import com.xjd.course.mvccourse.model.Article;
 import com.xjd.course.mvccourse.service.ArticleService;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
-import javax.validation.Valid;
+import javax.persistence.EntityNotFoundException;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 public class ArticleController {
 
     @Resource
-    private ArticleService articleService;
+    ArticleService articleService;
 
-
-    @PostMapping("/v1/articles")
-    public void getArticle(@RequestBody @Valid CreateArticleRequest request) {
-        Article article = Article.builder()
-                .title(request.getTitle())
-                .content(request.getContent()).build();
-        articleService.create(article);
+    /**
+     * 创建稿件
+     * @param createArticleRequest 稿件内容
+     * @return 稿件id
+     */
+    @PostMapping("/article")
+    public ReturnType createArticle(@RequestBody CreateArticleRequest createArticleRequest) {
+        Long id = articleService.createArticle(createArticleRequest.getTitle(), createArticleRequest.getContent());
+        return ReturnType.builder().state(200).msg("成功创建稿件").data(id).build();
     }
 
-    @GetMapping("/v1/articles")
-    public List<ArticleDetailResponse> getArticles() {
-        List<Article> articles = articleService.findAll();
-        return articles.stream()
-                .map(article -> ArticleDetailResponse.builder()
-                        .id(article.getId())
-                        .title(article.getTitle())
-                        .content(article.getContent())
-                        .createdTime(article.getCreatedTime())
-                        .updatedTime(article.getUpdatedTime()).build())
-                .collect(Collectors.toList());
+    /**
+     * 获取稿件列表
+     * @return 稿件列表
+     */
+    @GetMapping("/articles")
+    public ReturnType getArticles() {
+        List<Article> list = articleService.getAllArticles();
+        List<ArticleDetailResponse> ret = new ArrayList<>();
+        for(Article a : list) {
+            ret.add(new ArticleDetailResponse(a.getId(), a.getTitle(), a.getContent(), a.getCreateTime(), a.getUpdateTime()));
+        }
+        return ReturnType.builder().state(200).msg("成功获取稿件列表").data(ret).build();
     }
 
-    @GetMapping("/v1/articles/{id}")
-    public ArticleDetailResponse getArticle(@PathVariable("id") Long id) {
-        Article article = articleService.findById(id);
-        return ArticleDetailResponse.builder()
-                .id(article.getId())
-                .title(article.getTitle())
-                .content(article.getContent())
-                .createdTime(article.getCreatedTime())
-                .updatedTime(article.getUpdatedTime()).build();
+    /**
+     * 获取稿件
+     * @param id 稿件id
+     * @return 稿件
+     */
+    @GetMapping("/article")
+    public ReturnType getArticle(Long id) {
+        try {
+            Article article = articleService.getArticle(id);
+            ArticleDetailResponse articleDetailResponse = new ArticleDetailResponse(article.getId(), article.getTitle(), article.getContent(), article.getCreateTime(), article.getUpdateTime());
+            return ReturnType.builder().state(200).msg("成功获取稿件" + id).data(articleDetailResponse).build();
+        } catch (EntityNotFoundException e) {
+            return ReturnType.builder().state(404).msg("未找到稿件" + id).build();
+        }
     }
+
 }
