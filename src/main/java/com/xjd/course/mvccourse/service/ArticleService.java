@@ -6,6 +6,7 @@ import com.xjd.course.mvccourse.repository.ArticleRepository;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import javax.transaction.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -21,6 +22,7 @@ public class ArticleService {
      * @param content 内容
      * @return 稿件
      */
+    @Transactional
     public Long createArticle(String title, String content) {
         Article article = Article.builder()
                 .title(title)
