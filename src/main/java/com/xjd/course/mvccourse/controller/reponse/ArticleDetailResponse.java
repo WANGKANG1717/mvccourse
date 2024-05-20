@@ -21,7 +21,7 @@ public class ArticleDetailResponse {
     @Schema(description = "内容")
     private String content;
 
-    @Schema(description = "创建")
+    @Schema(description = "创建时间")
     private LocalDateTime createdTime;
 
     @Schema(description = "修改时间")

@@ -8,27 +8,32 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import javax.persistence.*;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "t_article")
+
 @EntityListeners(AuditingEntityListener.class)
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@Entity
+@Table(name = "new_article")
 public class Article {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long id;
 
+    @Column(name="title")
     private String title;
 
+    @Column(name="content")
     private String content;
 
     @CreatedDate
-    @Column(updatable = false)
-    private LocalDateTime createdTime;
+    @Column(name="create_time", updatable = false)
+    LocalDateTime createTime;
 
     @LastModifiedDate
-    private LocalDateTime updatedTime;
+    @Column(name="update_time")
+    LocalDateTime updateTime;
 }

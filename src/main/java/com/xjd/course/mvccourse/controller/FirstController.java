@@ -8,6 +8,6 @@ public class FirstController {
 
     @GetMapping("/hello-world")
     public String helloWorld() {
-        return "hello world !";
+        return null;
     }
 }
