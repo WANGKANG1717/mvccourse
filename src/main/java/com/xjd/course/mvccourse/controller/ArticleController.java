@@ -4,14 +4,8 @@ package com.xjd.course.mvccourse.controller;
 import com.xjd.course.mvccourse.controller.reponse.ArticleDetailResponse;
 import com.xjd.course.mvccourse.controller.reponse.ReturnType;
 import com.xjd.course.mvccourse.controller.request.CreateArticleRequest;
-import com.xjd.course.mvccourse.exception.NotFindException;
 import com.xjd.course.mvccourse.model.Article;
 import com.xjd.course.mvccourse.service.ArticleService;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.aspectj.weaver.ast.Not;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -62,9 +56,6 @@ public class ArticleController {
     public ReturnType getArticle(Long id) {
         try {
             Article article = articleService.getArticle(id);
-            if (article == null) {
-                throw new NotFindException();
-            }
             ArticleDetailResponse articleDetailResponse = new ArticleDetailResponse(article.getId(), article.getTitle(), article.getContent(), article.getCreateTime(), article.getUpdateTime());
             return ReturnType.builder().state(200).msg("成功获取稿件" + id).data(articleDetailResponse).build();
         } catch (EntityNotFoundException e) {
