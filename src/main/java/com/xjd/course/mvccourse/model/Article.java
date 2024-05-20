@@ -11,11 +11,12 @@ import javax.persistence.*;
 @Entity
 @Table(name = "t_article")
 @EntityListeners(AuditingEntityListener.class)
-@Setter
 @Getter
+@Setter
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+//feixiaoxiong homework
 public class Article {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
