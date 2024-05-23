@@ -1,0 +1,31 @@
+package com.xjd.course.mvccourse.controller;
+
+import com.xjd.course.mvccourse.controller.reponse.ArticleDetailResponse;
+import com.xjd.course.mvccourse.model.Article;
+import com.xjd.course.mvccourse.service.ArticleService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@RestController
+public class ArticleController {
+    @Resource
+    private ArticleService articleService;
+
+    @GetMapping("/v1/articles")
+    public List<ArticleDetailResponse> articles() {
+        List<Article> articles = articleService.findAll();
+        return articles.stream().map(article -> {
+            return ArticleDetailResponse.builder()
+                    .id(article.getId())
+                    .title(article.getTitle())
+                    .content(article.getContent())
+                    .createdTime(article.getCreatedTime())
+                    .updatedTime(article.getUpdatedTime())
+                    .build();
+        }).collect(Collectors.toList());
+    }
+}

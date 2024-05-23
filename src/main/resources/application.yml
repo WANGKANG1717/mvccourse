@@ -2,7 +2,6 @@
 server:
   port: 8080
 
-
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -10,7 +9,6 @@ spring:
     max-active: 50
     max-wait: 1000
     min-idle: 10
-    url:
     username:
     password:
     validation-query: SELECT 1
