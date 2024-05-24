@@ -20,6 +20,9 @@ public class CreateArticleRequest {
     @Schema(description = "输入的文章正文内容")
     private String content;
 
+    @Schema(description = "输入的文章封面图片")
+    private String image;
+
     @Schema(description = "输入的文章标题关键字")
     private String tiltle_search;
 

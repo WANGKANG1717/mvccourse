@@ -30,6 +30,8 @@ public class Article {
 
     private String content;
 
+    private String image;
+
     @CreatedDate
     @Column(updatable = false)  //需要加这个注解因为只有在创建的时候才会更新这个字段
     LocalDateTime createdTime;

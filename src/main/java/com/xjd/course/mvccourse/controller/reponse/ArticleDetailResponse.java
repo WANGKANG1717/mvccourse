@@ -22,6 +22,9 @@ public class ArticleDetailResponse {
     @Schema(description = "文章正文内容")
     private String content;
 
+    @Schema(description = "文章的封面")
+    private String image;
+
     @Schema(description = "创建时间")
     private LocalDateTime createdTime;
 

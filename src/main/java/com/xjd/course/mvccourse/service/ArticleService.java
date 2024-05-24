@@ -64,10 +64,11 @@ public class ArticleService {
     * 返回:文章
     * 功能:新增文章，由于设置了自增主键，所以不需要设置id,且创建时间和更新时间也会自动设置
     * */
-    public Article addArticle(String title, String content) {
+    public Article addArticle(String title, String content, String image) {
         Article article = Article.builder()
                 .title(title)
                 .content(content)
+                .image(image)
                 .build();
         articleRepository.save(article);
         return article;

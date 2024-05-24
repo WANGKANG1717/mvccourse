@@ -51,9 +51,10 @@ public class ArticleController {
     * 参数: title, content
     * 功能: 新增文章
     * */
+    @CrossOrigin
     @PostMapping("v1/addArticle")
     public Article addArticle(@RequestBody CreateArticleRequest articleRequest) {
-        return articleService.addArticle(articleRequest.getTitle(), articleRequest.getContent());
+        return articleService.addArticle(articleRequest.getTitle(), articleRequest.getContent(),articleRequest.getImage());
     }
 
     /*
@@ -62,6 +63,7 @@ public class ArticleController {
     * 参数: id
     * 描述: 删除文章
     * */
+    @CrossOrigin
     @DeleteMapping("v1/deleteArticle")
     public void deleteArticle(@RequestBody CreateArticleRequest articleRequest) {
         articleService.deleteArticle(articleRequest.getId());
