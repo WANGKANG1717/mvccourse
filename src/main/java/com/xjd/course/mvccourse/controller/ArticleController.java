@@ -1,6 +1,7 @@
 package com.xjd.course.mvccourse.controller;
 
 
+import com.xjd.course.mvccourse.controller.reponse.ArticleBriefResponse;
 import com.xjd.course.mvccourse.controller.reponse.ArticleDetailResponse;
 import com.xjd.course.mvccourse.controller.reponse.ReturnType;
 import com.xjd.course.mvccourse.controller.request.CreateArticleRequest;
@@ -20,8 +21,6 @@ import java.util.regex.Pattern;
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 public class ArticleController {
-
-    // 新功能：修改文章、上传背景图片（同时能检测base64是否符合规范，如果不符合则不放入数据库）
 
     @Resource
     ArticleService articleService;
@@ -76,13 +75,9 @@ public class ArticleController {
     @GetMapping("/articles")
     public ReturnType getArticles() {
         List<Article> list = articleService.getAllArticles();
-        List<ArticleDetailResponse> ret = new ArrayList<>();
+        List<ArticleBriefResponse> ret = new ArrayList<>();
         for(Article a : list) {
-            String base64 = "";
-            if(!a.getImageSuffix().equals("")) {
-                base64 = "data:image/" + a.getImageSuffix() + ";base64," + Base64.getEncoder().encodeToString(a.getImage());
-            }
-            ret.add(new ArticleDetailResponse(a.getId(), a.getTitle(), a.getContent(), base64, a.getCreateTime(), a.getUpdateTime()));
+            ret.add(new ArticleBriefResponse(a.getId(), a.getTitle(), a.getCreateTime(), a.getUpdateTime()));
         }
         return ReturnType.builder().state(200).msg("成功获取稿件列表").data(ret).build();
     }
