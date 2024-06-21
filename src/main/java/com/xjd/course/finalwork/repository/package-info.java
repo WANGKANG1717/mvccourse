@@ -1,4 +1,4 @@
-package com.xjd.course.mvccourse.repository;
+package com.xjd.course.finalwork.repository;
 /**
  * 这个package 放置 数据库连接的repository
  * <p>

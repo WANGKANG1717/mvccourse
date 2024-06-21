@@ -1,4 +1,4 @@
-package com.xjd.course.mvccourse.exception;
+package com.xjd.course.finalwork.exception;
 
 public class NotFindException extends RuntimeException {
 }

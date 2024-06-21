@@ -15,6 +15,25 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
+    // 使用jpa链接数据库
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // mysql驱动
+    implementation "mysql:mysql-connector-java:8.0.26"
+    implementation 'org.projectlombok:lombok:1.18.28'
+    testImplementation 'junit:junit:4.13.1'
+
+    compileOnly 'org.projectlombok:lombok:1.18.32'
+
+    annotationProcessor(
+            "org.projectlombok:lombok:1.18.32",
+    )
+    // https://mvnrepository.com/artifact/org.springdoc/springdoc-openapi-ui
+    implementation group: 'org.springdoc', name: 'springdoc-openapi-ui', version: '1.8.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter-engine:5.7.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.7.2'
+
+
+
 }
 
 checkstyle {

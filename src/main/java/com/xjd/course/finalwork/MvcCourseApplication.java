@@ -1,4 +1,4 @@
-package com.xjd.course.mvccourse;
+package com.xjd.course.finalwork;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
